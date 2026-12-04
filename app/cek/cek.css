@@ -1,0 +1,23 @@
+.unggah { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.langkah { margin: 10px 0 0; padding-left: 20px; line-height: 1.7; }
+.zona-tarik { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 150px; padding: 20px;
+  border: 2px solid var(--garis); border-radius: var(--r); background: var(--ash); cursor: pointer; text-align: center; margin-bottom: 12px; }
+.zona-tarik.aktif, .zona-tarik:hover { border-color: var(--kanopi-2); background: var(--lumut); }
+.zona-tarik b { font-family: var(--display); font-size: 19px; }
+.zona-tarik span { color: var(--redup); font-size: 13px; }
+.ringkas-cek { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; margin: 14px 0 6px; }
+.ringkas-cek div { background: var(--ash); border-radius: 10px; padding: 14px; }
+.ringkas-cek .utama { background: var(--berulang); color: #fff; }
+.ringkas-cek b { display: block; font-family: var(--display); font-size: 34px; line-height: 1; font-weight: 700; }
+.ringkas-cek span { font-size: 13px; }
+.peta-cek { height: 420px; border-radius: var(--r); overflow: hidden; margin: 16px 0; }
+.jejak { margin-bottom: 16px; }
+.jejak summary { cursor: pointer; color: var(--kanopi-2); font-weight: 500; }
+.kepala-daftar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+.kepala-daftar h3 { font-size: 19px; }
+.tangani-sel { font-size: 13px; color: var(--redup); min-width: 220px; }
+@media (max-width: 760px) {
+  .unggah { grid-template-columns: 1fr; gap: 18px; }
+  .ringkas-cek { grid-template-columns: 1fr 1fr; }
+  .peta-cek { height: 320px; }
+}
