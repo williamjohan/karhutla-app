@@ -2,7 +2,9 @@
    VERSI diisi otomatis saat build (scripts/salin-ke-docs.mjs). */
 const VERSI = 'dev';
 const CACHE = 'bara-' + VERSI;
-const HALAMAN = ['/karhutla-app/', '/karhutla-app/insight/', '/karhutla-app/cek/', '/karhutla-app/tentang/'];
+// lokasi aplikasi diambil dari scope SW, jadi sama-sama jalan di Vercel (root) dan GitHub Pages (/karhutla-app/)
+const DASAR = new URL(self.registration.scope).pathname;
+const HALAMAN = ['', 'insight/', 'cek/', 'tentang/'].map(p => DASAR + p);
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(HALAMAN)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bara-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -14,7 +16,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin && !apiKita) return;                 // peta dasar tidak di-cache
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; })
-      .catch(() => caches.match(req).then(r => r || caches.match('/karhutla-app/'))));
+      .catch(() => caches.match(req).then(r => r || caches.match(DASAR))));
     return;
   }
   e.respondWith(caches.open(CACHE).then(async c => {

@@ -4,7 +4,7 @@ import type * as GeoJSON from 'geojson';
 export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE ?? 'https://williamjohan.github.io/karhutla-kalimantan/api/v1').replace(/\/$/, '');
 export const RISET_URL = process.env.NEXT_PUBLIC_RISET_URL ?? 'https://williamjohan.github.io/karhutla-kalimantan/';
 export const REPO_DATA = 'https://github.com/williamjohan/karhutla-kalimantan';
-export const BASE_PATH = '/karhutla-app';
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export type Risiko = 'Tinggi' | 'Sedang' | 'Rendah' | 'Bukan karhutla';
 export type NamaKlaster = 'Berulang' | 'Dominan malam' | 'Sporadis kuat' | 'Sporadis kecil' | 'Sumber panas tetap';

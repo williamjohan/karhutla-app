@@ -2,7 +2,7 @@
 
 Aplikasi web/PWA yang menyajikan hasil analitik proyek Big Data Kelompok 2 (S1 Sistem Informasi, Universitas Dinamika) untuk pengguna akhir: perencana pencegahan kebakaran hutan dan lahan.
 
-**Buka:** https://williamjohan.github.io/karhutla-app/
+**Buka:** alamat Vercel proyek ini, atau cadangan di GitHub Pages: https://williamjohan.github.io/karhutla-app/
 
 Aplikasi ini **hanya membaca API**. Seluruh pengolahan data (M11–M14) ada di repo analitik [karhutla-kalimantan](https://github.com/williamjohan/karhutla-kalimantan), yang juga menyajikan [API v1](https://github.com/williamjohan/karhutla-kalimantan/blob/main/API.md). Pemisahan ini sesuai kontribusi proposal: mesin analitik terpisah dari aplikasi penyaji.
 
@@ -30,4 +30,11 @@ npm run build        # hasil statis ke docs/, lalu commit dan push
 
 Alamat API bisa diganti saat build: `NEXT_PUBLIC_API_BASE=https://.../api/v1 npm run build`.
 
-GitHub Pages: *Settings → Pages → Branch `main`, folder `/docs`*.
+## Deploy
+
+Kode yang sama bisa dipasang di dua tempat; alamat dasar (`basePath`) diatur otomatis di `next.config.ts`.
+
+- **Vercel**: impor repo, biarkan pengaturan bawaan (framework Next.js, perintah `npm run build`). Vercel mengisi env `VERCEL`, jadi aplikasi berjalan di root domain dan hasilnya diambil dari `out/`.
+- **GitHub Pages**: jalankan `npm run build` di lokal, commit folder `docs/`, lalu *Settings → Pages → Branch `main`, folder `/docs`*. Alamatnya https://williamjohan.github.io/karhutla-app/.
+
+Bila perlu alamat dasar lain: `BASE_PATH=/nama npm run build`.

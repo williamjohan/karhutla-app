@@ -3,4 +3,4 @@
 :HL["/karhutla-app/_next/static/chunks/3692squ0t9o-3.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"insight","h":96,"c":"$Q2"}]]
-0:{"b":"3IwF6dRPAG0IR97TI2I2-","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Z0zYawiAOMDCTVCq-OVVg","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
