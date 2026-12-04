@@ -2,7 +2,7 @@
 
 Aplikasi web/PWA yang menyajikan hasil analitik proyek Big Data Kelompok 2 (S1 Sistem Informasi, Universitas Dinamika) untuk pengguna akhir: perencana pencegahan kebakaran hutan dan lahan.
 
-**Buka:** https://karhutla-app-livid.vercel.app/ (cadangan di GitHub Pages: https://williamjohan.github.io/karhutla-app/)
+**Buka:** https://karhutla-app-livid.vercel.app/
 
 Aplikasi ini **hanya membaca API**. Seluruh pengolahan data (M11–M14) ada di repo analitik [karhutla-kalimantan](https://github.com/williamjohan/karhutla-kalimantan), yang juga menyajikan [API v1](https://github.com/williamjohan/karhutla-kalimantan/blob/main/API.md). Pemisahan ini sesuai kontribusi proposal: mesin analitik terpisah dari aplikasi penyaji.
 
@@ -15,7 +15,7 @@ Aplikasi ini **hanya membaca API**. Seluruh pengolahan data (M11–M14) ada di r
 
 ## Teknologi
 
-- Next.js (App Router, TypeScript), diekspor statis ke `docs/` untuk GitHub Pages
+- Next.js (App Router, TypeScript), diekspor sebagai situs statis dan di-deploy di Vercel
 - MapLibre GL dengan peta dasar vektor OpenFreeMap (tanpa API key); bila peta dasar tidak bisa dimuat, data tetap tampil di atas latar polos
 - PWA: manifest dan service worker, bisa dipasang di ponsel dan tetap bisa dibuka tanpa internet setelah kunjungan pertama
 - Tampilan desktop (panel di samping peta) dan ponsel (lembar geser di bawah peta, menu di bawah)
@@ -24,17 +24,12 @@ Aplikasi ini **hanya membaca API**. Seluruh pengolahan data (M11–M14) ada di r
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000/karhutla-app/
-npm run build        # hasil statis ke docs/, lalu commit dan push
+npm run dev          # http://localhost:3000/
+npm run build        # hasil statis ke out/
 ```
 
 Alamat API bisa diganti saat build: `NEXT_PUBLIC_API_BASE=https://.../api/v1 npm run build`.
 
 ## Deploy
 
-Kode yang sama bisa dipasang di dua tempat; alamat dasar (`basePath`) diatur otomatis di `next.config.ts`.
-
-- **Vercel**: impor repo, biarkan pengaturan bawaan (framework Next.js, perintah `npm run build`). Vercel mengisi env `VERCEL`, jadi aplikasi berjalan di root domain (https://karhutla-app-livid.vercel.app/) dan hasilnya diambil dari `out/`.
-- **GitHub Pages**: jalankan `npm run build` di lokal, commit folder `docs/`, lalu *Settings → Pages → Branch `main`, folder `/docs`*. Alamatnya https://williamjohan.github.io/karhutla-app/.
-
-Bila perlu alamat dasar lain: `BASE_PATH=/nama npm run build`.
+Di-deploy di **Vercel** (https://karhutla-app-livid.vercel.app/) dengan pengaturan bawaan: framework Next.js, perintah `npm run build`. Setiap push ke `main` otomatis di-deploy ulang. Hasil build statis ada di `out/`.

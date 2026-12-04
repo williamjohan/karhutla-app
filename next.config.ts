@@ -1,9 +1,8 @@
 import type { NextConfig } from 'next';
 
-// Satu kode untuk dua tempat:
-// - Vercel (env VERCEL terisi otomatis saat build) → aplikasi di root domain
-// - GitHub Pages → https://williamjohan.github.io/karhutla-app/
-const basePath = process.env.BASE_PATH ?? (process.env.VERCEL ? '' : '/karhutla-app');
+// Situs statis, di-deploy di Vercel: https://karhutla-app-livid.vercel.app/
+// BASE_PATH hanya diisi bila aplikasi suatu saat dipasang di subfolder.
+const basePath = process.env.BASE_PATH ?? '';
 
 const config: NextConfig = {
   output: 'export',

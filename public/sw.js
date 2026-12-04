@@ -2,7 +2,7 @@
    VERSI diisi otomatis saat build (scripts/salin-ke-docs.mjs). */
 const VERSI = 'dev';
 const CACHE = 'bara-' + VERSI;
-// lokasi aplikasi diambil dari scope SW, jadi sama-sama jalan di Vercel (root) dan GitHub Pages (/karhutla-app/)
+// lokasi aplikasi diambil dari scope SW (root di Vercel)
 const DASAR = new URL(self.registration.scope).pathname;
 const HALAMAN = ['', 'insight/', 'cek/', 'tentang/'].map(p => DASAR + p);
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(HALAMAN)).then(() => self.skipWaiting())); });

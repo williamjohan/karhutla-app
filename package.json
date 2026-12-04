@@ -5,7 +5,7 @@
   "description": "Aplikasi zona risiko karhutla Pulau Kalimantan; membaca API v1 karhutla-kalimantan",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/salin-ke-docs.mjs",
+    "build": "next build && node scripts/versi-sw.mjs",
     "lint": "tsc --noEmit",
     "prebuild": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.mjs')\"",
     "predev": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.mjs')\""
