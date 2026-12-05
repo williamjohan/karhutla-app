@@ -52,7 +52,7 @@ export default function HalamanTentang() {
 
       <section className="blok">
         <h2>Kelompok 2</h2>
-        <p>Fahrizal, Muhtar, dan William Johan Pakpahan.</p>
+        <p>Fahrizal, Muhtar, dan William.</p>
       </section>
     </div></div>
   );
